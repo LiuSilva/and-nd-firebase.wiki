@@ -31,4 +31,15 @@ Passos necessários para configurar o Projeto Android para ser possível a comun
 
 ## Firebase Realtime Database
 
+O Database salva os dados em uma estrutura de JSON. Para evitar conflitos, o Firebase cria chaves unicas chamadas de Push IDs, elas são chamadas assim pois são geradas com a função push. No Firebase JSON Arrays não são recomendados, é melhor usar JSON Dictionaries. É possível acessar os dados com um path, em que cada "diretorio" do path corresponde a um nível da hierarquia de pai e filhos da chave primaria na raiz.
+
+### Adicionando Firebase Database no Projeto Android
+
+1. Acrescenta a dependência do Firebase Realtime Database no arquivo `build.gradle` do app, verificar no site do [Firebase](https://firebase.google.com/docs/android/setup) a ultima versão para inserir no projeto:
+    ```android
+    compile 'com.google.firebase:firebase-database:11.4.2'
+    ```
+
+
+
 
