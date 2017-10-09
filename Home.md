@@ -17,7 +17,7 @@ Passos necessários para configurar o Projeto Android para ser possível a comun
    * Baixar o arquivo `google-services.json`, em seguida no Android Studio, mudar a perspectiva para `Project` e copiar o arquivo json para o diretorio `app`
 3. Para configurar o arquivo inserido no projeto no Android Studio fazer o seguinte, usar o código informado na dialog do Firebase:
    - No arquivo `build.gradle` do projeto acrescentar, usar a perspectiva de Project para encontrar o arquivo:
-     ```android
+     ```gradle
       buildscript {
           dependencies {
               classpath 'com.google.gms:google-services:3.1.0'
@@ -25,7 +25,7 @@ Passos necessários para configurar o Projeto Android para ser possível a comun
       }
      ```
    - No No arquivo `build.gradle` do modulo `app` acrescentar no fim do arquivo o seguinte:
-     ```android
+     ```gradle
       apply plugin: 'com.google.gms.google-services'
      ```
 
@@ -36,7 +36,7 @@ O Database salva os dados em uma estrutura de JSON. Para evitar conflitos, o Fir
 ### Adicionando Firebase Database no Projeto Android
 
 1. Acrescenta a dependência do Firebase Realtime Database no arquivo `build.gradle` do app, verificar no site do [Firebase](https://firebase.google.com/docs/android/setup) a ultima versão para inserir no projeto:
-    ```android
+    ```gradle
     compile 'com.google.firebase:firebase-database:11.4.2'
     ```
 
@@ -48,7 +48,7 @@ private DatabaseReference mMessagesDatabaseReference; // uma parte especifica do
 
 Para inicializar os componentes utiliza:
 
-```android
+```java
 mFirebaseDatabase = FirebaseDatabase.getInstance();
 mMessagesDatabaseReference = mFirebaseDatabase.getReference().child("messages");
 ```
