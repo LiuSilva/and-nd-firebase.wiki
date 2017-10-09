@@ -40,6 +40,18 @@ O Database salva os dados em uma estrutura de JSON. Para evitar conflitos, o Fir
     compile 'com.google.firebase:firebase-database:11.4.2'
     ```
 
+Os objetos abaixo são usados para ter acesso ao Database.
+```java
+private FirebaseDatabase mFirebaseDatabase; // ponto de acesso para o realtime database
+private DatabaseReference mMessagesDatabaseReference; // uma parte especifica do database
+```
+
+Para inicializar os componentes utiliza:
+
+```android
+mFirebaseDatabase = FirebaseDatabase.getInstance();
+mMessagesDatabaseReference = mFirebaseDatabase.getReference().child("messages");
+```
 
 
 
